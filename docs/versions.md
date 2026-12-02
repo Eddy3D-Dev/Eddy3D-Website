@@ -1,4 +1,4 @@
-1.25.0.827 (Nov. 30, 2026)
+1.26.0.827 (Dec. 2, 2026)
 
 !!! Compatibility
 
@@ -9,6 +9,36 @@
 [Eddy3D-Dev Discussions - GitHub](https://github.com/orgs/Eddy3D-Dev/discussions)
 
 ## Changelog
+
+### 1.26.0.827 (December 2, 2026)
+
+Eddy3D 1.26.0.827 follows 1.25.0.827. It makes MRT faster and lighter on memory (GPU sun, sky view and Two-Phase, sparse view factors), fixes templates that never updated once downloaded, and polishes LiDAR Site, City Surface and the weather browser. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+
+## Read before upgrading
+
+- **LiDAR Site: smaller default site.** Size defaults to 200 m (was 400 m) and Terrain Size to 250 m. When Terrain Size is not wired and Size is larger than it, the terrain is 1.25 x Size (it was 2 x Size), so an existing definition with an unwired Terrain Size gets a smaller terrain: 500 m instead of 800 m for a 400 m site. Wire Terrain Size to keep the old extent.
+- **`eddy3d-cli mrt` defaults to the In-House engine**, as the canvas already did. Native and Containerized are still selectable and still checked when asked for.
+- **Sky Exposure, Engine = Auto** uses the OpenCL GPU from 4,000 positions up and Embree below.
+
+## New
+
+- **Select Template keeps templates current.** A downloaded template is opened from the cache only when it is byte for byte the file on the template branch; otherwise it is downloaded again, and the cached copy is used when GitHub cannot be reached. Upgrading Eddy3D re-syncs the list for the new version by itself. Until now a template was never downloaded again once opened.
+- **MRT on the GPU:** sun, sky view factor and Two-Phase run on OpenCL, view factors are stored sparse, and annual Radiance results are read in slabs, so large scenes need much less memory. MRT Scene checks the memory a run needs before it starts and says how to reduce it.
+- **Two-Phase (preview) runs on the In-House engine** instead of falling back to native Radiance.
+- **Download Weather:** the climate browser opens on the station wired into the component instead of the one nearest your IP address.
+- **City Surface:** Roof Hints sits right after Footprints on a newly placed component, so LiDAR Site's outputs wire across in the same order. Existing definitions keep their layout.
+- **Templates:** MRT_Radiance is the annual MRT template again, and MRT_Mixed and MRT_Radiance are updated.
+
+## Fixes
+
+- **MRT Surface:** a Material list laced against a single Geometry branch no longer stacks identical copies of the surfaces (which stalled shortwave at 0%); the copies are removed with a warning.
+- **City Surface:** degenerate faces are removed, so complex urban blocks no longer produce invalid meshes.
+- **SurfaceTemp (EnergyPlus) and MRT Solve** show the default Working Directory remark consistently.
+- **Climate browser:** exporting a chart no longer freezes the window.
+- **Simulation node:** a full broker store no longer blocks the backup folder or a restart, is reported once instead of once per part, and sizes read in MB/GB; old builds are pruned to the five newest.
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.25.0.827...v1.26.0.827
+
 
 ### 1.25.0.827 (November 30, 2026)
 
