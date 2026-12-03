@@ -1,4 +1,4 @@
-1.24.0-beta.827 (Nov. 26, 2026)
+1.26.0.827 (Dec. 2, 2026)
 
 !!! Compatibility
 
@@ -9,6 +9,78 @@
 [Eddy3D-Dev Discussions - GitHub](https://github.com/orgs/Eddy3D-Dev/discussions)
 
 ## Changelog
+
+### 1.26.0.827 (December 2, 2026)
+
+Eddy3D 1.26.0.827 follows 1.25.0.827. It makes MRT faster and lighter on memory (GPU sun, sky view and Two-Phase, sparse view factors), fixes templates that never updated once downloaded, and polishes LiDAR Site, City Surface and the weather browser. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+
+## Read before upgrading
+
+- **LiDAR Site: smaller default site.** Size defaults to 200 m (was 400 m) and Terrain Size to 250 m. When Terrain Size is not wired and Size is larger than it, the terrain is 1.25 x Size (it was 2 x Size), so an existing definition with an unwired Terrain Size gets a smaller terrain: 500 m instead of 800 m for a 400 m site. Wire Terrain Size to keep the old extent.
+- **`eddy3d-cli mrt` defaults to the In-House engine**, as the canvas already did. Native and Containerized are still selectable and still checked when asked for.
+- **Sky Exposure, Engine = Auto** uses the OpenCL GPU from 4,000 positions up and Embree below.
+
+## New
+
+- **Select Template keeps templates current.** A downloaded template is opened from the cache only when it is byte for byte the file on the template branch; otherwise it is downloaded again, and the cached copy is used when GitHub cannot be reached. Upgrading Eddy3D re-syncs the list for the new version by itself. Until now a template was never downloaded again once opened.
+- **MRT on the GPU:** sun, sky view factor and Two-Phase run on OpenCL, view factors are stored sparse, and annual Radiance results are read in slabs, so large scenes need much less memory. MRT Scene checks the memory a run needs before it starts and says how to reduce it.
+- **Two-Phase (preview) runs on the In-House engine** instead of falling back to native Radiance.
+- **Download Weather:** the climate browser opens on the station wired into the component instead of the one nearest your IP address.
+- **City Surface:** Roof Hints sits right after Footprints on a newly placed component, so LiDAR Site's outputs wire across in the same order. Existing definitions keep their layout.
+- **Templates:** MRT_Radiance is the annual MRT template again, and MRT_Mixed and MRT_Radiance are updated.
+
+## Fixes
+
+- **MRT Surface:** a Material list laced against a single Geometry branch no longer stacks identical copies of the surfaces (which stalled shortwave at 0%); the copies are removed with a warning.
+- **City Surface:** degenerate faces are removed, so complex urban blocks no longer produce invalid meshes.
+- **SurfaceTemp (EnergyPlus) and MRT Solve** show the default Working Directory remark consistently.
+- **Climate browser:** exporting a chart no longer freezes the window.
+- **Simulation node:** a full broker store no longer blocks the backup folder or a restart, is reported once instead of once per part, and sizes read in MB/GB; old builds are pruned to the five newest.
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.25.0.827...v1.26.0.827
+
+
+### 1.25.0.827 (November 30, 2026)
+
+Eddy3D 1.25.0.827 follows 1.23.0.827 and includes everything from the 1.24.0 beta. It brings the In-House MRT and SurfaceTemp engine as the default, Import GIS Layer, Stormwater and Screenshot in the release build, and a rebuilt material and library browser. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+
+## Read before upgrading
+
+- **MRT, MRT Solve and SurfaceTemp (EnergyPlus) default to the In-House engine** on a newly placed component: no Radiance or EnergyPlus install is needed. Existing definitions keep the engine they were saved with; Native and Containerized stay selectable.
+- **SurfaceTemp results change.** The solver has a black-body sky with a matching exterior film, conducts through each hour's own film, and solves each point at the wind of its own height. Re-run studies you want to compare.
+- **Radiance sun term changes.** Each hour's sun is spread along its path, so hourly values at a shadow's edge differ from 1.23.0.
+- **MRT View Factors is now MRT Scene.** Same component; existing definitions keep working.
+- **Deconstruct Weather: Period reads hours of the year.** A number (or a list of numbers) wired to Period is now a 0-based hour of the year, the numbers the Hour of Year output writes. A single text value 0-16 is still a period index.
+- **Live Wind Tunnel:** the side boundaries are open far-field boundaries instead of slip walls, so flow round a large block is no longer squeezed through the side corridor. Values near the sides differ from 1.23.0.
+
+## New
+
+- **Import GIS Layer** (01 | Pre): GeoJSON, ESRI Shapefiles and GeoPackages placed in the same site frame as Site Context and City Surface, one branch per feature, with a Class Field, a Radius around the site and a Layer picker for GeoPackages. Its Layer Outlines and Layer Names feed City Surface's ground layers, and Legend Names / Legend Colours feed Grasshopper's Legend.
+- **Stormwater ships** (09 | Stormwater): design storms, runoff, ponding and flow lines, with the Ponding Report and Region Report in 07 | Post.
+- **Screenshot** ships (07 | Post): views and legends exported beside the canvas (Rhino stays responsive), an 8K preset, *Crop whitespace*, legends readable in every view, and file names that carry the picture's size.
+- **MRT and SurfaceTemp (EnergyPlus): In-House engine** with Eddy3D's own Radiance DDS and EnergyPlus-style thermal and green-roof solvers and OpenCL GPU acceleration; GPU longwave is chunked so city-scale scenes no longer overflow.
+- **Reopening a document** brings back MRT results, MRT Scene and SurfaceTemp (EnergyPlus). EnergyPlus is not run twice on the same model.
+- **MRT Surface** takes a SurfaceTemp Material assembly, and EnergyPlus solves every layer of it. **One material table** serves SurfaceTemp, CHT, UMF and MRT.
+- **SurfaceTemp Material:** 30 more assemblies (EU, US, Asia), outdoor surfaces included, plus irrigated turf; optional Emissivity, Wetness and Wind Exposure inputs. **SurfaceTemp:** optional nonlinear surface exchange and an "Unconditioned behind" setting.
+- **Deconstruct SurfaceTemp** reads an EnergyPlus run from a VF Model or MRT Result: values per sensor or point, surface outlines and a coloured polygon mesh.
+- **One set of inputs across models:** a tree canopy, an ABL inflow (WRF's included), weather (an EPW path or an in-memory Weather record such as WRF Weather) and building/terrain geometry are accepted by every component that takes them — Outdoor, Outdoor+, LBM, MRT and PALM-4U. Mesh-only Buildings/Terrain/Vegetation inputs take any geometry, Live Wind Tunnel takes a Box Domain, and Deconstruct Case / Check Geometry read LBM, PALM, CHT and indoor species cases.
+- **Outdoor+:** Albedo and Emissivity inputs on Terrain Region and Building Region.
+- **Live Wind Tunnel:** tree crowns slow the wind (new Vegetation input); the banner shows simulated time and step rate.
+- **Library browsers:** redrawn tree crowns, material sections, terrain and chart figures, glyphs across the catalogs, accent-insensitive search and a Group filter.
+- **Climate browser:** an outdoor comfort (UTCI) matrix by sun and wind, wind roses by time of day, Lawson activities on the wind-rose legend, and more heat maps (direct normal, diffuse horizontal, sky cover, precipitation).
+- **Site Context** draws water and land-cover zones in their own colours without flickering against the terrain. **LiDAR:** free sources for Canada, NRW, São Paulo, Poland, Great Britain, Finland, Latvia, Lithuania, Belgium, Ireland, Spain and Slovenia.
+- **Calendar** has a Date output and **Convert Units** a Unit output.
+
+## Fixes
+
+- **MRT Run:** a Run toggle wired as true runs once instead of looping.
+- **MRT view-factor cache:** the key includes the geometry that blocks each view, so moving only that geometry no longer reuses old view factors.
+- **Radiance:** negative diffuse values at a shadow's edge are repaired.
+- **Live Wind Tunnel on macOS** no longer leaks memory until Rhino runs out.
+- **Setup** names Windows 11 correctly and finds the GPU on machines without Docker or Podman ([discussion 121](https://github.com/orgs/Eddy3D-Dev/discussions/121)).
+- **Extrusions** with a single face are no longer dropped by PALM-4U, Stormwater and Noise.
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.23.0.827...v1.25.0.827
 
 ### 1.24.0-beta.827 (November 26, 2026)
 
