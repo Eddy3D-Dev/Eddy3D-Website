@@ -1,4 +1,4 @@
-1.26.0.827 (Dec. 2, 2026)
+1.27.0-beta.827 (Dec. 14, 2026)
 
 !!! Compatibility
 
@@ -9,6 +9,31 @@
 [Eddy3D-Dev Discussions - GitHub](https://github.com/orgs/Eddy3D-Dev/discussions)
 
 ## Changelog
+
+### 1.27.0-beta.827 (December 14, 2026)
+
+Eddy3D 1.27.0-beta.827 is a pre-release following 1.26.0.827. It upgrades every OpenFOAM workflow to OpenFOAM 14 across native Windows (FoamWin), WSL2, and Containerized engines, adds GPU-accelerated air solves (`gpuSimpleFoam` and Outdoor+ GPU air loop), and brings ReCliDaR representative-days clustering, cumulative sky solar irradiation, perimeter mesh controls, and portable MRT/Stormwater/Noise case folders. Install through Rhino's Package Manager (`PackageManager`, tick **Include pre-releases**, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+
+## Read before upgrading
+
+- **OpenFOAM 14 cutover (clean replacement for OpenFOAM 12 / blueCFD-Core):** Windows workflows now run natively on `dhanninacs/foamWin` (`v14.0.0-win.19`) plus Eddy3D's precompiled `of14-win64-27f98ba` solver overlay (`urbanMicroclimateFoam`, `viewFactorsGen`, `solarRayTracingGen`, `calcLAI`, `hamFoam`, `faceAgglomerate`), WSL uses Ubuntu 24.04 + `openfoam14` with `$FOAM_USER_LIBBIN` patches, and Containerized uses `ghcr.io/eddy3d-dev/openfoam:14-umcf-27f98ba`. Legacy `.gh`/`.ghx` definitions saved with `BlueCFD` automatically run on `FoamWin`.
+- **Re-open OpenFOAM engines in `Eddy3D Setup`:** Run **Eddy3D Setup** (`Eddy3D -> 00 | Setup`) to install/update `FoamWin`, the Windows solver overlay, MS-MPI (for parallel FoamWin), or the shared OF14 container image before running studies.
+
+## New
+
+- **Native Windows & multi-platform OpenFOAM 14 support:** Verified across Outdoor Wind, Indoor (`multicomponentFluid` species), CHT (`foamMultiRun`), HAMSTAD (`hamFoam`), and Outdoor+ 4-region coupled UMF workflows with OpenFOAM 12 cell-product `DivDevTau` stability restored across UMF, incompressible/compressible momentum transport, atmospheric, and GPU libraries.
+- **GPU air solvers:** Opt-in `SIMPLE (GPU)` (`gpuSimpleFoam`) and `COUPLED (GPU)` / `COUPLED (CPU)` options on Windows and x86-64 Linux NVIDIA containers, plus `GPU Air Loop` on UMF **Simulation Settings** (`-gpuAir`) and pre-launch GPU VRAM checks + single-GPU determinism in the container build.
+- **Representative Days component** (`Outdoor`): ReCliDaR climate clustering directly on the Grasshopper canvas and `eddy3d-cli`.
+- **Cumulative Sky & Perimeter Mesh controls:** **Solar Irradiation** / **DLI** gain a **Sky** cumulative-sky input; **Mesh Settings** adds **Perimeter Surface Level** and **Perimeter Layer Count**.
+- **Portable host scripts & CLI parity:** **MRT**, **Stormwater**, and **Noise Run** write portable case folders, and `PALM`, `WRF`, `FluidX3D`, `Outdoor`, `Outdoor+`, `Indoor`, and `LBM` carry both `.bat` and `.sh` launchers across OSes.
+
+## Fixes
+
+- **FoamWin / WSL2 / Container reliability:** Parallel `viewFactorsGen` ray-search alignment on 4-region vegetated campus cases, `CampusCommands.IsParallel` forcing serial steps when `Subdomains = 1`, stale-mesh refusal before `Simulate`, and Windows CUDA library discovery via `FOAMWIN_CUDA_BIN`.
+- **Viewers & MRT:** Preserved Vertex colour mesh geometry/colours when toggled, and recorded `SurfaceTemp` stage metadata cleanly in MRT case folders.
+- **Cross-platform Windows CLI & encoding fixes:** Clean CSV output on `eddy3d-cli representative-days`, Python discovery bypassing the WindowsApps stub, and LF normalization for portable shell scripts.
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.26.0.827...v1.27.0-beta.827
 
 ### 1.26.0.827 (December 2, 2026)
 
