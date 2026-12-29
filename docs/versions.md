@@ -1,4 +1,4 @@
-1.27.0-beta.827 (Dec. 14, 2026)
+1.28.0.827 (Dec. 29, 2026)
 
 !!! Compatibility
 
@@ -9,6 +9,51 @@
 [Eddy3D-Dev Discussions - GitHub](https://github.com/orgs/Eddy3D-Dev/discussions)
 
 ## Changelog
+
+### 1.28.0.827 (December 29, 2026)
+
+Eddy3D 1.28.0.827 follows 1.26.0.827 (1.27 was a beta). It moves every OpenFOAM workflow to OpenFOAM 14, runs natively on Windows without an administrator, adds GPU wind solves, and extends Noise, PALM-4U, Radiance and Stormwater. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+
+## Read before upgrading
+
+- **OpenFOAM 14 replaces OpenFOAM 12 and blueCFD-Core.** Open **Eddy3D Setup** (`Eddy3D -> 00 | Setup`) once and install the engine you use: FoamWin on Windows, WSL, or the container image. Definitions saved with BlueCFD run on FoamWin.
+- **EnergyPlus may have to be installed again (Windows).** An EnergyPlus folder under `C:\` that other accounts of the machine can write to is no longer used. Eddy3D Setup says so and installs it for your account, without an administrator.
+- **Noise Map has five outputs.** In an older file the wires on Ground, Facade and Roof Mesh, Colors and Legend are dropped, and the component says so: use Analysis Mesh and Flex Legend.
+- **PALM Results:** Times are dates, not seconds, and Frame is now a Time dropdown. A saved frame number is carried over.
+- **An Outdoor+ weather file must hold a whole year.** A shorter or incomplete file, such as a few measured days, is now refused, on the canvas and in `eddy3d-cli build-campus`. Missing hours used to shift every later hour without a word.
+- **Rare outputs start behind the zoom +** on 35 components. Saved files keep every output and wire; on a new component, zoom in to add one.
+- **Meshing Progress is now part of Parse Case Logs, and Plot Residuals part of Live Residuals.** Saved files still open with the old components.
+
+## New
+
+- **GPU wind solves on NVIDIA cards:** `SIMPLE (GPU)`, and `COUPLED (GPU)` with FoamWin on Windows. Auto uses the GPU when the mesh fits its memory and the CPU otherwise. Outdoor+ can solve its air on the GPU too.
+- **FoamWin and MS-MPI install without administrator rights.**
+- **Context Buildings on Outdoor Case:** wire surrounding buildings separately and they are meshed more coarsely than the ones you study.
+- **Wind meshing:** cells sealed between buildings are removed before snapping, which used to stop dense sites, and **Gap Refinement Levels** meshes narrow gaps. **Perimeter Surface Level** and **Perimeter Layer Count** are new on Mesh Settings.
+- **Noise:** railways (from OpenStreetMap or drawn), acoustic barriers, exposure per building, a what-if comparison and a report.
+- **PALM-4U:** PALM Surface, a Fresh Air study that opens the domain along the wind, and live progress on Apple Silicon.
+- **Radiance:** Illuminance, Comfort Autonomy, a cumulative sky for Solar Irradiation and DLI, and path tracing with reflections for Solar Irradiation.
+- **Wind, weather and site:** Field Contours, Representative Days, 3DBAG buildings for the Netherlands, and ArcGIS services in Import GIS Layer. Site Context takes the height of a building that states none from Google Open Buildings (Africa, South and South-East Asia, Latin America).
+- **Stormwater:** Soil From Database and Stormwater Probe.
+- **Portable case folders:** MRT, Noise and Stormwater write a folder that `eddy3d-cli` solves later, and every run script comes for Windows and for macOS/Linux.
+
+## Fixes
+
+- **MRT with the Radiance engines:** sunlight at a point could be wrong by several hundred W/m² in single hours, in every earlier version. The In-House engine had the same error above Draft quality. Averages were right. Run an MRT study again if you use its single hours.
+- **PALM-4U with radiation:** on a busy computer a run could crash or finish with a wrong radiation field and no message. New cases use another PALM raytracing option that does not. Run an earlier case again if its result matters. Two runs of the same case now differ slightly from moment to moment, so compare averages.
+- **Resuming a run in `eddy3d-cli`** keeps a solved field that was not yet reconstructed, and a failed solve is no longer hidden by a later step.
+- **`eddy3d-cli` reports a diverged run** for Indoor, campus, CHT, HAM and species cases too.
+- **Windows:** folders that a virus scanner is still reading no longer make a step fail.
+- **SurfaceTemp:** more of the work runs on the GPU.
+
+## Known limits
+
+- Buildings that touch each other can stop Outdoor+ meshing.
+- Indoor and Outdoor+ meshing can still keep sealed cells ([1715](https://github.com/Eddy3D-Dev/Eddy3D/issues/1715)).
+- OpenLB validation runs are accepted when the two halves of the averaging window differ by up to 7 % (was 5 %).
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.26.0.827...v1.28.0.827
+
 
 ### 1.27.0-beta.827 (December 14, 2026)
 
