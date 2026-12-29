@@ -1,4 +1,4 @@
-1.28.0.827 (Dec. 29, 2026)
+1.28.1.827 (Dec. 29, 2026)
 
 !!! Compatibility
 
@@ -9,6 +9,703 @@
 [Eddy3D-Dev Discussions - GitHub](https://github.com/orgs/Eddy3D-Dev/discussions)
 
 ## Changelog
+
+### 1.28.1.827 (December 29, 2026)
+
+## What's Changed
+* docs(validation): AIJ Case D at 45° — all three headings scored by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1015
+* Validation: AIJ UWE Cases F, G, J, K, L, M solved (OpenFOAM 12 / UMF), probe CSV precision fix by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1036
+* eddy3d-cli parity with the Grasshopper plugins (#1016-#1031) and a Stormwater solver fix by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1035
+* AIJ validation on PACE ICE: OpenLB G-L, OpenFOAM 12 isothermal J/L, build-lbm vegetation by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1037
+* Validation: AIJ FluidX3D H/I (ICE) and ML surrogate F/K/M by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1038
+* Climate browser: status text no longer re-lays out the chart pane by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1039
+* Climate browser: Weibull pane redesign by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1040
+* fix(installer): ship the macOS first-launch fix in the dmg, lead the README with it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1041
+* Canvas feedback batch: Run All preflight, zones guard, weather site, probe time, Share Pack, libraries by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1042
+* Live Wind Tunnel: interactive in-process 2D LBM by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1043
+* Esinti 300-object cap, Flex Legend title, blueCFD ParaView detection by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1044
+* Refuse Simulate when a tree cellZone is missing from the mesh by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1045
+* Comfort heat maps: component, climate browser year views, diurnal profile by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1046
+* Share Pack viewer: orbiting 3D view by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1047
+* Climate browser: one heat map per window, readable legend, Ladybug-style diurnal, Weibull layers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1048
+* Replace "provenance" with "origin" everywhere by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1049
+* fix(lbm): Live Wind Tunnel review — blockage, rebuilds, doc switch, trees by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1050
+* feat(canopy): Meta/WRI CHMv2 crowns — recipe cyl-1008/of12-v7, canvas on v2 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1051
+* Auto cylinder sizes under the blockage limits (2/16/16 %), not onto them by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1052
+* Live Residuals: direction label shows n/N by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1053
+* OpenLB: fix corner/edge velocities (one material per edge cell) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1054
+* docs: measured OpenLB empty-domain inflow profile by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1055
+* OpenLB GPU image supports Pascal (SM 61); pin gpu-1.9.3 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1056
+* City Surface: watertight terrain + LoD1.2 buildings in one surface (native) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1057
+* OpenLB: opt-in ground wall model (GroundWallModel), measured by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1058
+* Wind Run: no false 'no mesh' after Run All; re-mesh clears stale solve logs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1059
+* City Surface: verified in Rhino + snappyHexMesh + real LiDAR; three fixes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1060
+* Test + Clean Case: stale run_*.txt logs removed on re-mesh and clean by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1061
+* City Surface: LoD2.2 roofs (roof planes), manifold surface by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1062
+* feat(canopy): v7 drops crowns where a building stands today; scene year by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1063
+* fix(wind): lift OpenFOAM's eddy-viscosity cap; campaign recipe of12-v8 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1064
+* City Surface: snap roof ridges to the planes' intersection by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1065
+* OpenLB: rough-wall ground law + Ground setting (LBM Run Settings, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1066
+* OpenLB: displacement height d for the log-law inflow by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1067
+* OpenLB: opt-in outlet sponge layer (LBM Run Settings, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1068
+* City Surface: no roof needles/spikes, smoother ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1069
+* Read LAZ point clouds natively (LASzip decoder port) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1070
+* LiDAR Site: automatic AHN / USGS 3DEP download + dataset browser by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1071
+* LiDAR Site: any LAS/LAZ URL source; fix LAS writer overflow on map grids by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1072
+* feat(canopy): v7 classes the crowns by Köppen, not by latitude band by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1073
+* City Surface: LoD1.3, ground buffer, city-surface CLI verb; LiDAR browser holes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1074
+* OpenLB: keep the wall-modelled first fluid layer out of the outlet sponge by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1075
+* OpenLB: pollutant transport (LBM Case Pollutants, LBM Field Concentration, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1076
+* OpenLB: opt-in synthetic inflow turbulence (vortex method) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1078
+* OpenLB: time-varying wind schedule (LBM Run Settings, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1079
+* LBM Live View with recording, settle stop for OpenLB runs, Earthworks cut & fill by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1077
+* OpenLB: thermal buoyancy from surface heat fluxes (LBM Run Settings, LBM Field, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1080
+* OpenLB: static grid refinement around the buildings (LBM Run Settings Refine, CLI) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1081
+* fix(outdoor): stale tree porosity after trees are disconnected (Templates#9) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1082
+* Release 1.19.0-beta.827 (+ one-script Run All clears old solve logs) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1083
+* feat(sun): planting suitability — nursery-label bands with a morning/afternoon split by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1086
+* feat(wind): ABL self-sustainment check (ASCE CWE AC 5-9) on every profile inlet by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1089
+* feat(site): Data Coverage — which layers a site can be built from, before any fetch by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1088
+* feat(site): natural-hazard history for the Site Report and site-context by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1084
+* test(lbm-cli): the stand-in solver gives up when its case directory is gone by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1090
+* feat(fluidx3d): live server phase 1 — memory-mapped slice, command channel, in-place re-voxelisation by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1085
+* feat(probes): pedestrian probes written by Outdoor and Outdoor+ Case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1092
+* fix(umf): air seed above every roof; no-terrain floor uncoupled by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1093
+* feat(umf): no terrain wired means a flat default terrain, coupled by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1094
+* fix(umf): pin the patched 12-umcf-2746fa2 image; guard pin vs Dockerfile by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1095
+* Probes follow-ups: one height, circular region, green success, ETA, faster log parse by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1096
+* fix(clean): re-solve the case's readers so the viewer drops stale data by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1097
+* feat(site-context): cache every raster range on disk; Ground Zones output by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1098
+* feat(scripts): Eddy3D status lines in bold in interactive windows by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1099
+* Wind probes after the solve; a finished mesh re-solves the case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1100
+* Site Context: draw buildings opaque by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1101
+* Live Residuals: dashed residual goal lines by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1102
+* Terminal DONE lines in green by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1103
+* ParaView pedestrian layer: interpolate, don't terrace by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1104
+* Live Residuals: steady study ETA by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1105
+* Cylinder refinement box: extension moves the sides; default 33 % by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1106
+* Site geometry preview: one palette, no z-fight cascade by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1107
+* Live Residuals: residual goals in their own dark colour, labelled by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1108
+* Height Bands follow the terrain by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1109
+* One OpenLB image for CPU and GPU runs (openlb-wind:1.9.3) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1110
+* feat(city-surface): LoD 2.0 and 2.1 roofs, lattice terrain, LiDAR row in Pre by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1111
+* validation(lbm): turbulent-inflow arms for AIJ Case A on OpenLB and FluidX3D; synthetic inflow becomes the FluidX3D default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1091
+* Outdoor Case: air wash drawn in the foreground so the site shows inside by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1112
+* Translate Date To Hours: move beside the other time tools by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1113
+* feat(wind): scale-resolving on the critical directions — kOmegaSSTDES arm, two-phase transient average, sector ranking by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1087
+* test(cli): height bands follow the wind template's ground surfaces by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1114
+* fix(city-surface): skipped footprints leave the sheet, outlines cut at the lattice, crisp preview by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1115
+* feat(viewer): Streamline Map display mode + Blue → Red ramp by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1116
+* feat(city-surface): inputs in LiDAR Site's order, result cached on disk, LiDAR links in a column by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1118
+* fix(city-surface): first three inputs are LiDAR Site's first three outputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1119
+* feat(lidar-site): terrain wider than the buildings; city-surface: every footprint built by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1120
+* fix(lidar-site): the LiDAR browser is a map, no spec sheet by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1121
+* docs(tools): standalone lat/lon picker page by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1122
+* Stale-branch triage: Case D probe names, epsilon-only seed arms, SAC signing notes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1123
+* perf(city-surface): roof fits, labels, lattice, roof samples and LAZ decode on every core by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1125
+* feat(openlb): CUDA build carries every solver feature (source; guards stay until the image is rebuilt) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1124
+* dicehub OF13 leftovers: OF12 time-unit parse, Height Bands estimate, concurrent directions by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1126
+* feat(site-picker): pick a site on a satellite map from its own component by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1127
+* docs(wind): the steady-RANS wake caveat, one string on three surfaces by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1128
+* test(ml): no leeward-wake flag; the surrogate is no worse behind a building (AIJ, pre-registered) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1129
+* feat(lidar-site): tree crowns from the cloud, land cover in its frame; City Surface carries z0 per layer by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1130
+* docs: open LiDAR point clouds beyond AHN and 3DEP by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1131
+* fix(report): the wake caveat quotes Case B's tunnel closure at the solver's height by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1132
+* feat(wind): empty-domain twins for the ABL self-sustainment check (F2, PO 4-1) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1133
+* fix(ice): a validation job runs the build it started with; a dead test host leaves a dump by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1117
+* feat(wind): transient eddy-viscosity cap study (3c-iv) — transient stays at 1e5; ABL reader drops lineCell's ground-entry duplicate by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1134
+* docs: ranked feature ideas for what to build next by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/803
+* QGIS: ML Wind Predictor + annual comfort as pure Python by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/889
+* Open-Meteo: EPW for any coordinate (openmeteo-epw) + attribution by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1135
+* docs: LiDAR sources round 2 — a keyless COPC mirror for ~17 countries by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1136
+* Node setup: proxy credentials, longer timeout, numbered name on conflict by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1138
+* feat(transient): scale-resolving numerics; near-wall record on the validation fixtures by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1137
+* docs(ideas): viewshed note names the current panel and the shipped VSC by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1139
+* GPU sun hours, viewshed and VSC on OpenCL, with a visible CPU fallback by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1140
+* Wind live view and solver features for the two LBM engines by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1141
+* City Surface: five national LiDAR sources, roads layer, OSM roof:shape, terrain ring, LoD2 oracle by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1142
+* Roof hints on the canvas: LiDAR Site → City Surface by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1143
+* OpenCL for every remaining caster; GPU occlusion engine as an opt-in by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1144
+* Canopy sun hours take the GPU twin by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1145
+* OpenCL ports 1–10: stormwater, 2D tunnel, MRT, sky view, noise, surface temp, comfort, ML grids by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1147
+* OpenCL ports, round two: fused comfort pipeline, UTCI, PET, City Surface raster + RANSAC; fp64 verified on a Quadro RTX 6000 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1148
+* GPU launches sliced into ~30 ms pieces in the shared host by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1149
+* Sliced launches for the sky-view, RANSAC, ML-grid and PET hosts by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1150
+* OpenCL round three: device-resident MRT → UTCI chain, single launches up to 256k items, live-Rhino layout checks by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1151
+* test(outdoor): two Rhino-hosted fixtures follow the box and cylinder sizing they predate by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1152
+* docs(gpu): fp64 re-measurement after the single-launch threshold by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1153
+* feat(gpu): MRT direct shortwave's sun visibility traces on the device by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1154
+* test(rhino): device-resident MRT → UTCI chain through the real UtciCMP in live Rhino 8 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1155
+* test(gpu): PET per-call timing on both parity tests by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1156
+* perf(gpu): standalone UTCI post-processing parallel (0.9x → 1.4x on the M2 Max) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1157
+* docs(gpu): ICE round five after #1154–#1157 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1158
+* feat(gpu): canopy shortwave crown crossings trace on the device (path_inside kernel) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1159
+* feat(cli): mrt config takes settings.compute (auto|cpu|gpu) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1160
+* docs(mrt): settings.compute on the CLI mrt config by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1161
+* feat(gpu): view-factor sweep fused on the device — 28x on the longest MRT stage by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1162
+* test(rhino): fused view-factor sweep inside live Rhino 8 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1163
+* fix(gpu): Sky Exposure / sky-view trace a named GPU in one launch by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1164
+* test(rhino): Sky Exposure's three engines inside live Rhino 8 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1165
+* docs(gpu): fused view-factor sweep on the Quadro and in live Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1166
+* feat(gpu): Auto takes the GPU occlusion tester where Embree is absent by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1167
+* fix(cli): culture-proof daylight percentages; Auto occlusion test knows the GPU rung by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1168
+* test(node): the two sbatch/core tests stop re-probing the machine by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1169
+* feat(gpu): AnnualHourTree gather has a device twin (measured a loss; Auto keeps the CPU) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1170
+* feat(gpu): shortwave hour loop has a device twin (measured a loss; Auto keeps the CPU) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1171
+* docs(gpu): ICE round eleven numbers (hour loop bit-identical on fp64, gather) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1172
+* feat(pet): remove the GPU engine option from PET (Simulation) and eddy3d-cli pet by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1173
+* feat(lwt): time means are a Mean toggle; Speed/Pressure/Vorticity outputs carry them by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1174
+* perf(ml): UMag resample fans its nearest-neighbour queries across the cores (8x, bit-identical) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1175
+* docs(mrt): the sun multiply's measured cost, the options, and that it is parked by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1176
+* docs(mrt): sun-multiply options projected to 100k sensors by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1177
+* docs(mrt): a binary adapter on DdsIllReader makes the binary option whole by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1178
+* perf(mrt): binary matrices through the Radiance chain and a sparse sun step on the host by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1179
+* feat(mrt): the tutorial's outdoor Two-Phase methods: a Two-Phase preview and an MF:6 sun by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1180
+* fix(cli): the real leftovers of the open CLI-parity tickets (#715, #1017, #1020-#1025, #1027) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1181
+* Prism layers on terrain: geometry.layers, relaxed ceiling, mergeFaces default; four ICE rounds documented by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1182
+* Live Wind Tunnel: Streaks view (speed under moving flow streaks) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1183
+* Live Wind Tunnel: Streaks read as lines, not grain by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1184
+* Live Wind Tunnel: Streaks as a per-frame LIC by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1185
+* Viewport probe: Streaks view seen in Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1186
+* Live Wind Tunnel: Streaks as thin gliding strands, like the reference reel by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1187
+* Flow strands on the OpenLB/FluidX3D Live Views and OpenFOAM's Vector Field Viewer by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1188
+* LiDAR Site: a reopened document shows the saved result instead of fetching again by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1189
+* Name the flow strands LIC (old labels still select it) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1190
+* Live Wind Tunnel: LIC runs live on the Mac; Mean averages the smoke by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1191
+* feat(site): national terrain models (USGS 3DEP 1 m, Canada HRDEM, Copernicus), a progress bar for LiDAR Site's crowns and land cover, a Site Picker that stays in front by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1146
+* OpenLB: whole-cell domain (fixes the stuck geometry), missing-outlet error, platform, generated case names by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1192
+* LBM Case: a saved Case Name of "Case" reads as the retired default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1193
+* LBM Case: no remark when a saved "Case" name is read as unset by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1194
+* LBM Case: the domain draws as wires and no longer hides the buildings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1195
+* LBM Run: count the solver containers running per case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1197
+* Live tunnel: the smoke's hops run on the GPU (publish 132 ms -> ~15 ms) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1198
+* FluidX3D Live View: no dark strip down the right edge and along the top by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1199
+* FluidX3D: measure where cell centres sit (i*dx, as assumed) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1200
+* LBM settings: the validation inflow arms are named and pinned on the canvas by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1201
+* Site Picker: ship it in release builds by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1202
+* feat(lidar): download and decode tiles in parallel, and fetch the footprints while the cloud downloads by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1196
+* fix(noise): facade receivers follow each building's walls; explain Lden by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1203
+* feat(city surface): output all the vegetation - low vegetation beside the tree crowns, both kept with the cached surface by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1204
+* fix(city surface): low vegetation nests in the crowns and stands on its own ground; the surface cache is readable across sessions by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1205
+* feat(fluidx3d): open side and top faces (free-slip, pressure outlet) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1206
+* fix(city surface): say what Low Vegetation leaves out - the trunk space is counted, the tooltip stops claiming "all", the relabel case is named by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1207
+* fix(city surface): clean LoD 1.3-2.2 on turned footprints (no saw-tooth, no flutes, no holes) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1208
+* fix(city surface): no slits down to the ground, straight borders on skewed lots by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1209
+* fix(city surface): no sails from leftover pieces; the oracle ignores slivers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1210
+* docs(domain): City Surface LoD 2.0 tooth tries, remaining walls by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1211
+* fix(city surface): no pits down to the terrain at any LoD; seam slivers take the right part by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1212
+* feat(city surface): quality benchmark with a ratchet, for the next round of improvements by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1214
+* perf(city quality): score a build 3-5x faster, the same numbers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1215
+* fix(city surface): LoD 2.1/2.2 seam strips go to the part beside them (fins) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1216
+* feat(stormwater): drainage allowance and Green-Ampt soils from urban-flood-modeling-workflows by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1213
+* fix(city surface): a roof plane rises at most one point spacing past its highest return by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1217
+* perf(noise): CPU solve 1.8x faster; flat ground follows the buildings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1218
+* fix(noise): a reopened Roads from OSM reads its cache instead of refetching by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1219
+* docs(lidar): where a cloud has no building class, and the existing classifiers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1220
+* fix(viewers): Heatmap Mesh reads a wall from its own samples, not blended from the ground and the roof by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1221
+* fix(comfort): year-long HOY no longer boxes 254M numbers into an unwired output by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1222
+* feat(ribbon): move the foam-dictionary components into 03 | Outdoor+ by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1223
+* feat(mrt): View Factors has one Engine dropdown, Compute merged into it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1224
+* feat(lidar): round per-tree crowns, satellite canopy fallback, white-model preview palette by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1225
+* feat(lidar): footways, paths, cycleways and steps as a City Surface paths layer by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1226
+* feat(lidar): Layer Kinds output — sand, rock, pitch, grass, park, forest and more as layer names by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1227
+* feat(lidar): OSM gardens as a land cover layer — own query, z0 0.10 like a park by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1228
+* feat(climate): Climate radials view in the climate browser by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1229
+* feat(site-picker): remember the last 20 places searched for or used, and let the user select by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1230
+* feat(lidar): barriers and street furniture as LiDAR Site outputs 13 and 14 (Roads switch), city-surface --roads files by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1231
+* feat(climate): Climate radial opens first with a name card and the zone by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1232
+* feat(site-look): bake sun shadows and ambient occlusion into vertex colours so Rhino shows the clay look by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1233
+* feat(city-surface): Full Terrain output, the whole ground in one mesh with nothing cut out by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1234
+* feat(gui): library browser opens where the user clicked by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1235
+* feat(lidar): land cover and gardens are cached per fixed cell, like the roads, buildings and street objects by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1236
+* fix(overpass): a fresh client finds silent mirrors in seconds, not in 150 s request timeouts by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1237
+* fix(site-look): positions at UTM scale, speckle from coincident wall faces; probes that drive Site Look and City Surface in live Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1238
+* Weather: Open-Meteo models and satellite radiation, PVGIS, NASA POWER, Copernicus CDS; CCKP in Morph Weather by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1240
+* Rank Scalar and Vector Field Viewer inputs by use by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1242
+* LiDAR Site: river, stream and canal centrelines become water ribbons by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1241
+* Overpass: an empty cell two mirrors agree on stays cached by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1244
+* Node smoke test: fail on a native library that did not load by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1245
+* City Surface: warn when layer lists arrive with no Layer Outlines by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1247
+* Climate browser: open on the nearest file, never on row 0 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1249
+* LBM Case: explicit Engine dropdown instead of engine-by-Settings-type by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1243
+* Deconstruct Weather: Sun Vector, monthly statistics, ground temperatures by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1246
+* City Surface: bridges become decks, bridge roads leave the riverbed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1250
+* LiDAR Site grouped outputs; Deconstruct Weather + menu by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1251
+* City Surface: Roof Fit (Auto / Standard / Strict), Auto by the LiDAR programme by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1252
+* Wind Climate: ISD years cached only once settled; damaged ERA5 years refetched by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1253
+* City Surface: every bridge, whatever the survey calls it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1254
+* City Surface: the needle at a notch corner — reproduction and dump by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1255
+* City Surface: notch-corner needle — ground truth beside the open reproduction by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1256
+* City Surface: the LoD2.0 form is the floor of every LoD2.x roof by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1257
+* LBM: one solver per case, a way to ask what runs, and the solver window back by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1258
+* Validation: OpenLB master measured and not adopted; body count fix by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1260
+* OpenLB refinement: probes on a box's far faces read the flow by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1263
+* Diurnal plot: month cells, layered ranges, one radiation row per series by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1262
+* LiDAR Site: rank outputs by relevance, matching City Surface's inputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1248
+* Validation: patched OpenLB master measured on GPU by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1265
+* Charts: draw the Eddy3D logo into every exported climate chart by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1266
+* Weather: NSRDB (NLR PSM v4) as a Download Weather source, with a bundled default key by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1264
+* City Surface: Flat Terrain setting (off by default) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1267
+* WRF readers: say the run has not happened when run_wrf is missing by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1268
+* Saved documents no longer override socket descriptions by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1269
+* Campaign recipe cyl-1008/of12-v9: core ground zones at snappy level 4 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1270
+* PALM: joined meshes, sites without buildings, crowns above the domain by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1271
+* FluidX3D over terrain: log law per column, terrain heightfield, flat slices follow the ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1272
+* FluidX3D buildings: fill solids with vertical rays in the generated setup by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1273
+* OpenLB inflow: the log law starts at the ground under each inlet position by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1274
+* OpenLB: pin openlb-wind 1.9.3-r4, the image that reads the inlet ground table by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1275
+* Draw and bake the Eddy3D mark on legends and field viewers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1276
+* Live Wind Tunnel: a divergence halves the lattice speed instead of restarting the same run by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1277
+* Carry the Eddy3D mark into Share Packs, reports and wireframe previews by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1278
+* Place the Eddy3D mark just outside the results by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1279
+* Put the Eddy3D mark on LiDAR Site's preview and bake by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1280
+* Drop the white plate behind the Eddy3D mark by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1281
+* Drop dead methods, share CLI Emit, pin four untested helpers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1283
+* Clay bake on the GPU; coincident-side match on sorted keys by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1284
+* docs(mrt): plan for rcontrib's matrices on the device, not built by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1285
+* Site Report: executive summary, climate radial, design relevance, back cover by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1286
+* Seat the Eddy3D mark on the LiDAR site's own ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1287
+* Setup window: link the setup guide, and say "runtime first, then Pull" by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1288
+* LiDAR Site: Denmark, Spain (PNOA 2022-25) and Slovenia through the open-lidar-data mirror by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1291
+* One file block for every download cache: shared/CacheFile.cs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1289
+* Site Report: direction and season pages for share-pack result sets by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1290
+* Site Report phase 2: sun date presets, Sun Report chapter, shadow grid by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1293
+* Clay look on every building preview: Outdoor Case, Site Context, Outdoor+ Case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1294
+* Site Report: isometric intervention diagrams beside every suggestion by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1292
+* Place the mark's ink once, lift it once, and draw it in 3D without a colour buffer by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1282
+* TestDocsCoverage: the docs checkout is held to the plugin sources by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1295
+* Pin the Rhino 9 SDK to the oldest supported build so RhinoBETA loads the plugins by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1296
+* Measure the dicehub SIMPLEC numerics set against the shipped wind default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1300
+* OpenLB ground wall model at the AIJ C-E pedestrian height (empty-domain control) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1301
+* Retire cyl-1008/of12-v4 and v5: still built, never declared by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1298
+* docs: the three-site ICE round and the fleet's v6 baseline beside recipe of12-v9 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1297
+* FluidX3D: opt-in ground wall function that holds the log law near the ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1299
+* testing/aij-openlb-ground-wall: exact along-fetch numbers by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1302
+* FluidX3D wall function: relax the first node (wide-domain blow-up fix) + AIJ C-E empty-domain check by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1304
+* VALIDATION: FluidX3D's C-E 'not comparable' is the bounce-back ground's by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1305
+* Do the DDS skies and multiplies in-process, cache traces, optional host sun trace by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1303
+* FluidX3D: the ground is the wall face in the geometry and the probes alike by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1306
+* OpenLB on AIJ Case C: wall model and bounce-back beside FluidX3D, OpenFOAM and the tunnel by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1307
+* OpenLB ground wall model as fast as bounce-back: band layout, dead FD sweep dropped by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1308
+* OpenLB: pin openlb-wind 1.9.3-r5, the wall-model band without the FD sweep by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1309
+* AIJ OpenFOAM GCI: a four-grid √2 ladder for Cases A and E, per-point bands through foamgci by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1310
+* Radiance tests: name the tool comparisons into the engine phase, free the two hermetic ones by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1311
+* LiDAR browser guard: read Rows(...) as well as Row(...) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1312
+* AIJ GCI: Case A's V and W components, for the AIJ site's four panels by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1313
+* OpenLB: the lattice's ground row sits half a cell under the domain, so the bounce-back wall is the ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1314
+* AIJ OpenLB ground wall: C-E controls in a wide, tall, long domain; C, D, E stay not comparable by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1315
+* AIJ ground-wall controls on openlb-wind 1.9.3-r6 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1317
+* City Surface: a river area follows the ground; bridge decks are slabs without teeth by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1318
+* Retire of12-v6, v7 and v8: v9 is the one wind recipe a node declares by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1319
+* Grid study of recipe of12-v9: Richardson ladder, GCI, flat control and figures by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1316
+* LiDAR Site: Origin output, printed as a table in the Site Report by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1321
+* CLI: make a relative case dir absolute once, at the boundary by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1322
+* macOS run windows: every window of a cascade closes itself by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1323
+* Probe: own name per pasted copy; Region and Field dropdowns from the case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1324
+* City Surface: a bridge deck is one plane with two smooth sides, and the ground under it is the riverbed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1325
+* Probe: Field lists region/field on multi-region cases; Region input retired by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1326
+* UMF Case: a case already written is loaded without a Read click by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1327
+* Probe: no 'nothing found' warning while its own run is going by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1328
+* Result mark: one mark where several results share a place by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1329
+* UTCI/PET Legend: Label Points are not previewed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1330
+* Log OpenLB scalar min/max and warn on undershoot by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1320
+* Rename MetaFOAM.CaseFields to ProbeableFields (CS0104 in Eddy3DCli.Tests) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1331
+* UTCI/PET Legend: the Eddy mark sits in the legend's plane by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1332
+* Calendar: minimum width by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1333
+* Result mark: seated on what a component shows, not on its clipping box by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1334
+* AIJ C-E empty-domain control: wide runs on openlb-wind 1.9.3-r6 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1335
+* City Surface: a deck lands only on a bank under its plane, and the ground inside a slab is cleared by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1336
+* Probe: 'nothing found' names the folder a multi-region case writes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1337
+* City Surface: a deck's ends run into the hill by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1338
+* Outdoor+ Case: persistent banner like Outdoor Case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1339
+* Live Residuals: one stacked plot per region of a multi-region case by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1341
+* Load probe: the COM hang was an em dash, and the dump now prints by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1340
+* UMF templates: take humidity out of the air stop test by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1342
+* Outdoor+: CPU -1 is auto, sized from the air mesh by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1343
+* Outdoor+ Case and Outdoor Case: Terrain output by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1344
+* Building Material: property banner on the Message strip by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1345
+* Surface Material and Soil Material: property banner by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1346
+* Probe: all-times run no longer waits on a stale later segment by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1347
+* Probe: a solid region is sampled on its surface patch by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1348
+* Probe: wait for a finished output file, not a new one by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1349
+* Material components: the banner names the material by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1350
+* UTCI/PET (Simulation): velocity vectors on Wind Speed read as speed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1351
+* README: add Yak beta release badge by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1353
+* README: Yak beta badge picks newest prerelease by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1354
+* Terrain diagrams, result and weather comparison tools, and eight new LiDAR sources by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1355
+* Pedestrian sample: cellPointWallModified removes the v9 cell-plane lines by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1357
+* Stormwater Legend: place outside the map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1358
+* Climate radials: drop subtitle line by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1359
+* Climate radials legend wording by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1360
+* Release solution build also builds the plugins for Rhino 9 (macOS) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1361
+* Results win the depth test over clay / context previews by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1362
+* City Surface: no bridge deck on a roof; hideable Bridges; field mark at ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1363
+* Noise Receivers: roofs on by default, on the ground grid's spacing by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1364
+* Bridges: judge the bridge class per survey; no made deck under a real one by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1365
+* Bridges: make the deck a survey read as roofs (Dresden, Brooklyn, Manhattan) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1367
+* Node resume: re-render pedGridFO in every direction left to solve by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1368
+* Review: bridge decks and LiDAR Site, adversarial pass with reproducers (no production change) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1366
+* fix(analytics): Umami identify was refused, so sessions had no properties by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1369
+* CLAUDE.md: back under the always-loaded budget by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1370
+* Share Pack: clay-lit context, mark on the ground, logo heading by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1372
+* Sun Hours: default Offset 0.2 m instead of 0.01 m by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1373
+* Sun components: default Offset 0.2 m, as Sun Hours by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1374
+* Share Pack: colour maps and a stepped colour bar by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1375
+* ML wind pair: each direction at its own reference speed by @spyridon-amp-pw in https://github.com/Eddy3D-Dev/Eddy3D/pull/1371
+* Site trees: the crown shape is a right-click choice by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1376
+* Share Bundle viewer: the map on WebGL, a print that carries it, colour bar labels that fit by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1377
+* Sun Hours: trees on Canopy shade, at site scale by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1378
+* City Surface: a river with no ground returns is water, a looping path is a strip, outlines keep their order by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1379
+* Draw the LiDAR trees' trunks brown by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1380
+* Pedestrian sample: tet-base-point warm-up ends the parallel cellPointWallModified deadlock; SchemeOf by block; a sample budget by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1381
+* City Surface: aerial photo on the ground, smoothing that leaves a cliff by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1382
+* City Surface: finish the aerial photo's open points by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1383
+* City Surface: a sharper aerial photo in the preview; probes open a copy of Rhino's template by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1384
+* Aerial photo: a satellite mosaic where no aerial photograph is open by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1385
+* Aerial photo: Denmark's and Norway's through a key of the user's own by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1386
+* Aerial photo: Norway's layer is read from the service, not guessed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1387
+* Aerial photo: Denmark's source is checked through a real key by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1388
+* RustGIS plugin: Wind Predictor with annual wind comfort by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1389
+* Weather inputs take the EPW path; stations by address; Site Picker closes; Brep Grid Points size guard by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1390
+* Brep Grid Points: grid limit follows machine memory; terrain path 1.6x faster by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1391
+* Brep Grid Points samples a mesh's flat regions in their own plane by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1392
+* Brep Grid Points samples a large grid off the UI thread by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1393
+* A units change re-solves the components that scale to the model units by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1394
+* A units change re-solves every Eddy3D component that holds geometry by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1395
+* Flex Legend drapes point values onto an Analysis Mesh that does not count the same by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1396
+* Brep Grid Points gains a Cells output: one square face per grid point by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1397
+* Flex Legend puts the Eddy mark at the colour legend's height by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1398
+* Flex Legend writes the unit once along the colour bar by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1399
+* One Eddy mark in a document, whatever is on screen by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1400
+* Site Context reads GEM-15's terrain band by name by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1401
+* Noise Map gains a Mesh output: one face per value by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1402
+* Sun Path draws a styled, legible preview by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1403
+* Noise roof receivers stand on the ground grid's lattice by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1404
+* Noise roof receivers stand on the roof under them by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1405
+* Adaptive Terrain: graded, conforming terrain resampling by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1406
+* Sun Path draws a wired sun as the sun, with its time by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1407
+* Sun Path casts the model's hard shadows from the wired sun by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1408
+* Sun Path accumulates the shadows of every wired sun by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1409
+* Sun Path's accumulated shadows carry an hours-in-shade legend by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1410
+* Sun Path draws its labels over the model by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1411
+* City Surface: Terrain is the whole ground; Adaptive Terrain drapes the photo by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1412
+* Sun Path takes a Geometry input for its shadows by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1413
+* Sun Path's shadow cells drape over terrain by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1414
+* Sun Path cuts its shadows out of the model's own triangles by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1415
+* Analysis Period reads an hour of year on its day and hour inputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1416
+* Sun Path draws its shadows opaque, once per place by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1417
+* Sun Path's shadow build no longer takes 24 s on a City Surface site by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1418
+* Adaptive Terrain: Boundary box input and a slow-run guard by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1419
+* MRT: Radiance quality defaults to Draft by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1420
+* Docs: voxel occluder (Voxel Shader, Su & Dogan 2026) measured, not built by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1422
+* Viewshed: unwired Normals take the Context face each point sits on by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1423
+* Viewshed: points under the terrain see nothing instead of open earth by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1424
+* Site Context: land cover is off by default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1425
+* Flex Legend: Draw Field and Label Isolines toggles by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1426
+* WRF: align met window to interval, reuse cycles, machine-wide GFS cache by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1427
+* WRF Domain: satellite map under the domains by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1428
+* WRF: link only the window's GRIB files; name cases by site and start by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1429
+* WRF Run: Ranks → CPU Count, auto = physical cores − 2 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1430
+* WRF Domain: satellite + street map; legible preview labels by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1431
+* WRF Domain: street map at double resolution by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1432
+* WRF Domain: NASA HLS 30 m satellite composite; EOX 10 m opt-in with licence by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1433
+* WRF Domain: fix switching the satellite source during a fetch by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1434
+* UMF Timing: close the hourly weather tables at endTime by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1436
+* Esinti MCP: canvas tools, resource links, copy MCP config by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1437
+* Indoor Case: warn when a supply is drawn past the room by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1438
+* CI: add Gitleaks secret scan by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1439
+* Climate browser: yearly comfort chart, statistics, ventilation map, UTCI compare by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1440
+* Eddy3D Climate: the climate browser as a standalone app by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1441
+* climate.eddy3d.com: the climate browser as a website; neutral station map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1442
+* AFN Cp: read the Probe's Cp values instead of writing 0 for every one by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1443
+* Scalar Field Viewer: a probe point with no cell is no data, not 0 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1444
+* ClimateWeb: deploy script matches the live Cloudflare setup by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1445
+* Convert Units: a probe point with no cell stays empty, not -273.15 °C by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1446
+* Dataset Curator: add_mag_u.py finds a study's directions and joins U without k by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1447
+* Climate figures: one type scale and page width; logo E; "Chart this station" by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1448
+* Station map: outline the station's state in bold and name it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1449
+* ClimateWeb: deploy into the Eddy3D Cloudflare account by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1450
+* Shading period figure: drop the dashed solstice line by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1451
+* Shading period figure: solstice line inside the plot only by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1452
+* ClimateWeb: header brand links to the climate page by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1453
+* ClimateWeb map: controls inside the frame, selector lower right by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1454
+* SvgSink: unique clip ids per figure (ClimateWeb curves clipped by the map) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1455
+* Climate catalog refresh: 413 entries pointed at moved files (404) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1456
+* Setup window: Setup guide as a button by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1457
+* Climate pane: radial font size; state name no longer over the station by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1458
+* Library browser: resizable table (splitter between panes and table) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1459
+* Climate pane fixes found by a Rhino 9 check: divider, radial legend, city name by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1460
+* rhinocode probes: template_shot.py gallery driver with clay context by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1461
+* Rider: build Rhino 8 + 9 run config; fix Icons.Tests on Rhino 9 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1462
+* climate.eddy3d.com: one row per station, a Years dropdown for its files by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1463
+* climate.eddy3d.com: Atlas layout — map band, floating station list, key-number tiles, view chips by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1464
+* climate.eddy3d.com: map at CSS pixel size, collapses after a pick; tile tooltips; smoother zoom by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1465
+* climate.eddy3d.com: Open EPW — chart a visitor's own weather file, read in the tab by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1466
+* climate.eddy3d.com: map resize grip, live pan, collapse on Chart only; chart tidy-ups by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1467
+* climate.eddy3d.com: share links that open a charted view with its settings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1468
+* climate.eddy3d.com: hover tooltips on the psychrometric chart, wind rose and wind speed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1469
+* climate.eddy3d.com: ground temperature and PV yield views by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1470
+* climate.eddy3d.com: revalidate /_framework/* so a deploy cannot strand visitors by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1471
+* Climate charts: hover readouts on every view, web and Rhino; ground + PV in Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1472
+* climate.eddy3d.com: smooth map pan/zoom, collapse toggle, zoom lower right; radial closes the year by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1473
+* climate.eddy3d.com: collapsing removes the map; one row of search and Show map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1474
+* Climate heat maps: "Smooth hours" setting — blended between hours, crisp days by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1475
+* Climate: facade irradiation, sun path, wind-driven rain, freeze-thaw views by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1476
+* climate.eddy3d.com: 8 languages and a Light / Dark / System theme by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1477
+* Climate charts: the Eddy logo is white in dark mode by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1478
+* Climate: cleaner sun path, three facade charts, browser-language default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1479
+* Climate (de): driving-rain subtitle says Außenwand by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1480
+* Facade month heat map: annual total column by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1481
+* Facade charts: cell numbers readable in dark mode by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1482
+* climate.eddy3d.com: suggested citation (APA + BibTeX) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1483
+* climate.eddy3d.com: share links open on the chart with a progress bar by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1484
+* climate.eddy3d.com: cite Kastner & Dogan (2022); BibTeX collapsed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1485
+* climate.eddy3d.com: citation block collapsed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1486
+* Climate: Window shading view — overhang checked in a section by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1487
+* climate.eddy3d.com: rotation slider, phone fixes, deploy recovery, SEO by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1488
+* climate.eddy3d.com: weather-file proxy answers repeats from the edge cache by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1489
+* climate.eddy3d.com: an indexable page per weather station by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1490
+* climate.eddy3d.com: each chart group on one line by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1491
+* climate.eddy3d.com: a missing /assets file is a 404 kept nowhere by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1492
+* climate.eddy3d.com: Markdown for clients that ask for it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1493
+* climate.eddy3d.com: faster start by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1494
+* Base map: quantised deltas, half the bytes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1495
+* climate.eddy3d.com: Cartesian sun path, degree days by month by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1496
+* Climate catalogue: format 2, half the bytes; the website drops unused embedded files by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1497
+* climate.eddy3d.com/near: the nearest station's chart; the Rhino browser gets the two new charts by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1498
+* climate.eddy3d.com: the header counts stations and files, nothing more by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1499
+* climate.eddy3d.com: the footer names the charts' source and licence, nothing more by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1500
+* climate.eddy3d.com/mcp: an MCP server for agents by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1501
+* Climate browser: "Annual heat maps" by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1502
+* climate.eddy3d.com: a footer note for AI agents by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1503
+* climate.eddy3d.com: the footer cites the paper, not the website by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1504
+* Stormwater: water balance over time, Region Report, classed colours by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1505
+* climate.eddy3d.com: the agents note covers the other platforms by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1506
+* climate.eddy3d.com: the map takes 70 % of the window until a station is charted by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1507
+* climate.eddy3d.com: the agents note names Vibe, not Le Chat by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1508
+* climate.eddy3d.com: street map under the map once zoomed in by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1509
+* climate.eddy3d.com: Leaflet supplies the street tiles by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1510
+* climate.eddy3d.com: zoom buttons sit above the map drawing again by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1512
+* climate.eddy3d.com: the station header keeps its buttons on one row by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1513
+* Climate browser in Rhino: the street map under the dots once zoomed in by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1514
+* climate.eddy3d.com: Years choice without its label and without 'All years' by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1515
+* climate.eddy3d.com: a download icon in place of the word Download by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1516
+* climate.eddy3d.com: all dots, and the AI-agents note behind a robot icon by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1517
+* Climate charts: usual range of days (25–75 %) in place of middle half of days by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1518
+* climate.eddy3d.com: double-click zoom, and a 60 % map until a station is charted by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1519
+* climate.eddy3d.com: no layout shift when the station header arrives by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1520
+* climate.eddy3d.com: language and theme as icons by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1521
+* climate.eddy3d.com: header menus behave; reduced motion honoured by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1522
+* climate.eddy3d.com: zone key in rows clear of the controls; keyboard on the map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1523
+* climate.eddy3d.com: no layout shift when the station header arrives (really) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1524
+* rhinocode probe for the climate browser's street map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1525
+* climate.eddy3d.com: remembered map ratio, applied before the first paint (the last layout shift) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1526
+* Grasshopper climate visualisations link to the climate browser by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1527
+* Rhino climate browser: Copy link / Open online for every view by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1528
+* climate.eddy3d.com: "Open EPW" is now "Upload EPW" by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1529
+* Diurnal chart: the subtitle says "Diurnal average", nothing more by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1530
+* Climate charts: the Eddy mark sits inside the plot frame when a corner is bare by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1531
+* climate.eddy3d.com: the citation's close button leaves the Copy button room by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1532
+* climate.eddy3d.com: the street map's base tiles are never stretched by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1533
+* climate.eddy3d.com: the deeper base tiles stop where Esri bakes in street names by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1534
+* climate.eddy3d.com: the street map is OpenFreeMap's vector style, drawn by MapLibre by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1535
+* Facade Grid: one cell per mesh face; SurfaceTemp (EnergyPlus): default working folder by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1536
+* SurfaceTemp (EnergyPlus): a Run toggle held true delivers its result by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1537
+* Facade Grid: terrain and buildings on one clipped lattice by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1538
+* Rename Facade Grid to Analysis Grid by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1539
+* Analysis Grid: cells under the ground are dropped when ground and buildings are one mesh by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1540
+* MRT Surface: mesh faces larger than Patch Size are split by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1541
+* MRT EnergyPlus run: EnergyPlus/Eddy3D.epJSON instead of Ep/EddySim.epjson by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1542
+* Staged MRT: an unwired Working Directory is the document's study folder by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1543
+* MRT: split mesh faces stay one EnergyPlus surface by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1544
+* Climate browser pane: the street map is OpenFreeMap's vector style, as on the website by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1545
+* Climate browser pane: every station is a dot at every zoom by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1546
+* Climate browser pane: the whole zoom range is OpenFreeMap's vector map by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1547
+* climate.eddy3d.com: the street map shows at every zoom, bent onto the drawing's rows by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1548
+* climate.eddy3d.com: wide-zoom street map centred on the map's centre pixel; zoom buttons higher by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1549
+* climate.eddy3d.com: map band stays put, tiles on first paint, Eddy3D version in the footer by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1550
+* climate.eddy3d.com: colour-by menu under the search bar by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1551
+* climate.eddy3d.com: wide-zoom tiles copied at the canvas's own pixel ratio by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1552
+* Comfort autonomy metrics on Deconstruct UTCI; P5 / P95 on the Statistic dropdowns by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1553
+* MRT: the material view-factor stage moves the progress bar by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1554
+* MRT View Factors: the log closes when the run does by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1555
+* Deconstruct UTCI: P5 and P95 outputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1556
+* MRT EnergyPlus: CarrollMRT radiant exchange, and progress read off the run's files by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1557
+* MRT EnergyPlus: a run stops the EnergyPlus an earlier one left in its folder by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1558
+* MRT Settings: Surface Exchange picks CarrollMRT (default) or ScriptF by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1559
+* MRT run console: a Keep in front tick by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1560
+* climate.eddy3d.com: the map pans as one picture (Web Mercator, zoom held across a pan) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1561
+* MRT View Factors: a Polygons output previews the radiation polygons by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1562
+* SurfaceTemp (EnergyPlus): the strip shows the run's percentage by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1563
+* Climate browser in Rhino: the station map pans as one picture too (Web Mercator, shared MapWindow) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1564
+* Climate browser pane: dots open coloured by climate zone by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1565
+* MRT run console: Keep in front is on by default by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1566
+* Run console: the ETA is taken from when the bar first moved by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1567
+* climate.eddy3d.com: ground temperature animated through the year (tick box) and a GIF download by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1568
+* MRT: polygons and shades under the terrain are left out by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1569
+* MRT: the occluder and the Radiance scene lose what is under the terrain too by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1570
+* climate.eddy3d.com: animate the wind rose, psychrometric chart and PV yield by month, the window section through the solstices by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1571
+* MRT: buried faces go at the terrain's border and over its holes too by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1572
+* Climate radial: say precipitation, drop the line when there is none by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1573
+* Climate radial: no precipitation, no legend by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1574
+* climate-index country-stats: HDD/CDD per country by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1575
+* climate.eddy3d.com: station panel left, zone key right by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1576
+* Countries tab, colour-by at the map's top right, typo-tolerant station search by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1577
+* SurfaceTemp Material: 30 more assemblies, outdoor surfaces included by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1578
+* Zone key at the map's top right; colour-by back in the panel by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1579
+* Countries tab: expandable country cards by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1580
+* climate.eddy3d.com on a phone: tabs row, panel no longer clipped by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1581
+* Station map opens a quarter wider (4° → 5°) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1582
+* climate.eddy3d.com: tablet header fits, phone tables, accent-blind search, stale-period links by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1583
+* Climate radial: the precipitation discs start below their legend title by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1584
+* climate.eddy3d.com: find stations near a place no station is named after by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1585
+* SurfaceTemp: measured validation, exterior film from the weather, measured asphalt conductivity by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1586
+* SurfaceTemp: measured walls and roofs, emissivity and evaporation inputs, EnergyPlus results in Deconstruct SurfaceTemp by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1587
+* UMF surface albedo and measured ground-temperature row; SurfaceTemp wind exposure and material inputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1588
+* UMF surface emissivity, Faces on Deconstruct SurfaceTemp, irrigated turf assembly, validation summary by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1589
+* Translate Countries tab strings; macOS timeout shim for bash-step tests; Faces probe in Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1590
+* Surface-temperature validation: results, plots and summary page at Revision 3 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1592
+* Plots for the Holzkirchen and Radiance-shaded wall rows; wind height in the SurfaceTemp cache key by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1593
+* SurfaceTemp: each point solved at the wind of its own height (Revision 4) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1594
+* SurfaceTemp: conduct through each hour's own exterior film (Revision 5) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1595
+* LA schoolyards: Harrison's shade read off the station, scored on held-out days by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1596
+* SurfaceTemp: orientations to the whole degree; ORNL and LA night diagnoses by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1597
+* SurfaceTemp: nonlinear surface exchange as an opt-in by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1598
+* Surface-temperature validation: LA nights and the ORNL emittance gap traced to their inputs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1599
+* SurfaceTemp Revision 6: a black-body sky and the film that belongs to it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1600
+* Radiance chain: repair negative diffuse on a shadow's edge by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1601
+* Radiance chain: each hour's sun spread along its path by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1602
+* Gothenburg Radiance row: where the wood wall's missing shortwave is by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1603
+* Radiance on a wall against pyranometers on the wall; MRT Run with Radiance probed in Rhino by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1604
+* Metal roofs' warm nights explained; wood wall's nights worked; plot for row 34 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1605
+* SurfaceTemp: the space behind a wall or roof can follow the outdoor air by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1606
+* Rhino probe: SurfaceTemp's "Unconditioned behind" run in Rhino 8 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1607
+* Deconstruct SurfaceTemp reads an EnergyPlus run off a VF Model or an MRT Result by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1609
+* MRT View Factors is named MRT Scene by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1610
+* MRT results come back when a document is reopened; EnergyPlus is not run twice on the same model by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1611
+* Deconstruct SurfaceTemp gives EnergyPlus surface temperatures per sensor: the surface below each point by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1612
+* One material table for SurfaceTemp, CHT, UMF and MRT by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1608
+* Deconstruct SurfaceTemp colours the scene's own polygons for an EnergyPlus run by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1613
+* MRT Surface takes a SurfaceTemp assembly; EnergyPlus solves every layer of it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1614
+* MRT Scene and SurfaceTemp (EnergyPlus) come back when a document is reopened by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1615
+* Live Wind Tunnel: tree crowns as a momentum sink by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1617
+* Live Wind Tunnel trees: terrain test and an in-Rhino probe by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1618
+* Screenshot component: standard views of the viewport with the same border every time by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1619
+* feat(mrt): in-house Radiance DDS & EnergyPlus thermal/EcoRoof engines with OpenCL GPU acceleration by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1616
+* Screenshot shows in Release builds by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1620
+* Stormwater ships: 09 | Stormwater and its two reports leave the Debug-only gate by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1621
+* Screenshot: legends readable in every view, measured legend frame, 8K, crop, project file names by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1622
+* Legend text reads at an angle: the glyphs win over their own halo by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1623
+* Screenshot never writes under the disk root: a folder that is not absolute is refused by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1624
+* Screenshot file names carry the picture's size by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1625
+* Screenshot exports beside the canvas, writes pictures in parallel, and names them by size by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1626
+* Screenshot: no bitmap off the UI thread (Rhino crash), and a legend wired in as geometry is not site by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1627
+* Screenshot: a legend joined into the site's mesh is still not site by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1628
+* Terrain Diagram: cell centres and label points are not previewed by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1629
+* feat(site): Import GIS Layer reads GeoJSON and Shapefiles onto the site by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1632
+* Climate browser: outdoor comfort matrix, wind by time of day, chart insights by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1630
+* Update prompt: show the new version's curated release notes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1631
+* feat(site): paint imported GIS classes onto City Surface's ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1633
+* feat(site): Import GIS Layer reads GeoPackages, and Radius keeps the site's part by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1634
+* fix(site): Import GIS Layer's File input names .gpkg by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1635
+* ci(gitleaks): allow weather-station keys, pin reviewed history findings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1636
+* Audit fixes: template re-fetch loop, STL locale bugs, Clear guard, MetaBlock bind by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1637
+* Audit fixes 7-13: shared installers, link-safe unpack, plugin number culture, CLI dispatch table by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1638
+* Audit round 2: lost work, unsafe paths and stale results across node, LBM, MRT, site, setup by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1639
+* fix(setup): elevated installs run checked copies from a folder only administrators can write by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1640
+* fix(mrt): the machine EnergyPlus folder is believed only when only administrators can change it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1641
+* fix(mrt): machine-wide engine folders are believed only when closed; a declined install does not switch one on by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1642
+* fix(mrt): old install components say why a machine install is not used; CREATOR OWNER does not refuse a folder by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1643
+* Representative Days: ReCliDaR in the ribbon, the CLI and the climate browser by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1645
+* feat(mrt): variant folders — write every case to disk, solve them later by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1646
+* feat(scripts): every run script has a .bat and a .sh, on every OS by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1647
+* feat(scripts): launchers that travel, the staged MRT folder, Stormwater and Noise case folders by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1648
+* fix(setup): the log pane shows each line once, and counts EnergyPlus by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1649
+* Texture preview for probe-lattice heatmaps (Scalar/Vector Field Viewer, Wind Comfort, Noise Map) by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1421
+* MRT Solve stops exporting solved surface temperatures; viewer outputs follow the Vertex colour mesh tick by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1650
+* fix(outdoor+): the air temperature limit follows cold weather by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1651
+* docs(domain): what the air temperature floor's margin has to clear by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1652
+* fix(cli): list-steps prints the steps run takes by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1653
+* docs: design for collecting CPU/GPU benchmarks from real runs by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1655
+* fix(node): a failure during SIGTERM is the stop, not a dead engine by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1657
+* Indoor Case + Species Case: build one case per solve; migrations keep each socket's access by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1656
+* Stormwater GPU: Green-Ampt infiltration and evaporation on the device by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1660
+* Stormwater: Auto takes a single-precision GPU too by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1661
+* Stormwater Run: a progress bar with time left by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1662
+* Add cyl-1008-tall/of12-v9: v9 with its lid 600 m above the highest ground by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1659
+* Climate site: advertise 19,000 stations, and a button that deploys it by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1663
+* Deploy climate site: check the deploy on the pages.dev alias by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1671
+* Node: name the GPU it may solve on with every lease by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1673
+* node-sbatch: each job updates its own copy of E3D to the fleet target by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1674
+* SurfaceTemp: keep the hourly-film passes on the GPU by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1676
+* Node: each GPU solve takes a free card by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1677
+* Brep Grid Points: a point beside a building corner faces its own wall by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1678
+* LiDAR Site: newer 3DEP flights from The National Map, and years from _B23 names by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1675
+* Node: give a case back when its tree zone cannot be read by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1679
+* Docs: LiDAR sources searched per country in its own language by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1680
+* SurfaceTemp: driving series built on the GPU, results no longer written out per point by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1681
+* E3D --help: open with the Eddy logo by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1682
+* LiDAR Site: read Montevideo's 2024 flight by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1683
+* FoamWin: pin v14.0.0-win.22 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1684
+* OverpassClient: remember a hanging mirror before the request slot is released by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1685
+* Combine Meshing Progress into Parse Case Logs, and Plot Residuals into Live Residuals by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1686
+* Validation: solve the cube and CODASC on FoamWin on Windows, repair four fixtures by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1687
+* Solar Irradiation: progressive path tracing with reflections by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1688
+* Replay unchanged container solves in the release test run by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1689
+* Node console: say whether a case is solved on the CPU or the GPU by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1692
+* Site Context: 3DBAG as the Dutch building source by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1690
+* Node console: only the necessities by default, --verbose 5 for the rest by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1694
+* Node live view: solve (GPU) or solve (CPU) from the first second by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1695
+* Node updater: one failed check no longer blocks a build for a whole cluster by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1696
+* PALM-4U: tree cooling test on a fixed inflow, and a blown-up run is no longer "done" by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1698
+* Node: every GPU-to-CPU fallback is an orange warning; an unsupported scheme is caught before the solve by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1697
+* PALM-4U: remark on a cyclic domain that is short along the wind by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1700
+* Node: the checklist says solve (CPU) as soon as a case leaves the GPU by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1699
+* PALM-4U: localized raytracing, because PALM's default has a race between ranks by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1701
+* FoamWin: second-order wind cases on the GPU, with one command to set it up by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1702
+* PALM-4U on Apple Silicon: live progress by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1703
+* A single spike to the velocity cap is not a divergence by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1704
+* PALM-4U: Fresh Air opens the domain along the wind by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1705
+* Test: the GPU solver message names the setup command by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1706
+* Test: the live GPU solve reads win.22's label for the pressure solver by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1707
+* Setup CLI: a finished step is "already done", not an unknown option by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1708
+* Tests: two results that depended on the machine by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1709
+* Docs and skill: how many simulation nodes to run on one machine by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1710
+* Wind meshing: a box study can be meshed again by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1711
+* Setup: MS-MPI installs without administrator rights by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1712
+* Setup: installing FoamWin also installs MS-MPI by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1714
+* CLI: fix ten defects that gave wrong results or lost a solve by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1713
+* Wind meshing: a setting that meshes the narrow gaps between buildings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1717
+* Wind meshing: progress and refinement regions follow the two-stage snappy step by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1716
+* CLI: corrections to the run, resume and rebuild fixes of #1713 by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1718
+* CLI and MPI review: the remaining findings by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1720
+* Wind comfort on the GPU: right exceedance hours on NVIDIA 566.03, and a CPU check on every sweep by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1719
+* Rhino-hosted suites: name the real boot failure, and why Windows Server cannot run them by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1721
+* Site Context: buildings without a height take Google's predicted one by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1725
+* Node: refund deleted /tmp bundles and container exit 125-127 overlay faults by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1723
+* Fix/audit bugs perf deadcode by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1722
+* Climate site: the chart starts near the top of the page, and the site builds again by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1729
+* Mac: wind cases run natively on OpenFOAM 14 and the Mac's GPU by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1728
+* Radiance: a Metal ray tracing prototype for shadow rays and the rcontrib matrices by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1730
+* Radiance: OpenCL diffuse tracer up to 7.5x faster; Metal prototype covers crowns, view factors and View Target by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1731
+* Climate site: one edge, one control size, clearer emphasis by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1732
+* Radiance: Metal ray tracing is the default on an M3 or later by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1733
+* CI: compile the climate site when its sources change by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1734
+* Climate site: count visits with Umami by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1737
+* Climate site: axes stay put while a chart animates the year by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1736
+* Outdoor+: trees that differ keep their own coefficients by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1735
+* Climate site: count which stations, charts and countries are opened by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1738
+* Climate site: a phone page no longer jumps while its chart loads by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1740
+* Wind Predictor: fill the 505 m training circle, so the wind direction reaches the model by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1724
+* Outdoor+: ship the solver that reads per-tree coefficients by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1739
+* Climate site: Upload EPW fits a phone's header, and Countries no longer jumps by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1741
+* UMF and wind image f2fa4b8: pin the published index by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1742
+* Screenshot: open the containing folder from the right-click menu by @kastnerp in https://github.com/Eddy3D-Dev/Eddy3D/pull/1743
+
+## New Contributors
+* @spyridon-amp-pw made their first contribution in https://github.com/Eddy3D-Dev/Eddy3D/pull/1371
+
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.18.0.827...v1.28.1.827
 
 ### 1.28.0.827 (December 29, 2026)
 
