@@ -1,4 +1,4 @@
-1.28.0.827 (Dec. 29, 2026)
+1.28.1.827 (Dec. 29, 2026)
 
 !!! Compatibility
 
@@ -10,9 +10,9 @@
 
 ## Changelog
 
-### 1.28.0.827 (December 29, 2026)
+### 1.28.1.827 (December 29, 2026)
 
-Eddy3D 1.28.0.827 follows 1.26.0.827 (1.27 was a beta). It moves every OpenFOAM workflow to OpenFOAM 14, runs natively on Windows without an administrator, adds GPU wind solves, and extends Noise, PALM-4U, Radiance and Stormwater. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
+Eddy3D 1.28.1.827 replaces 1.28.0.827, which was withdrawn on the day it came out because of packaging faults, including a missing default NSRDB weather key. Version 1.28 moves every OpenFOAM workflow to OpenFOAM 14, runs natively on Windows without an administrator, adds GPU wind solves, and extends Noise, PALM-4U, Radiance and Stormwater. Install through Rhino's Package Manager (`PackageManager`, search **Eddy3D**; Rhino 8.27 and Rhino 9, Windows and Mac).
 
 ## Read before upgrading
 
@@ -52,8 +52,11 @@ Eddy3D 1.28.0.827 follows 1.26.0.827 (1.27 was a beta). It moves every OpenFOAM 
 - Indoor and Outdoor+ meshing can still keep sealed cells ([1715](https://github.com/Eddy3D-Dev/Eddy3D/issues/1715)).
 - OpenLB validation runs are accepted when the two halves of the averaging window differ by up to 7 % (was 5 %).
 
-**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.26.0.827...v1.28.0.827
+**Full Changelog**: https://github.com/Eddy3D-Dev/Eddy3D/compare/v1.26.0.827...v1.28.1.827
 
+### 1.28.0.827 (December 29, 2026)
+
+Withdrawn on the day it came out because of packaging faults. Use 1.28.1.827.
 
 ### 1.27.0-beta.827 (December 14, 2026)
 
